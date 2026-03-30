@@ -12,7 +12,7 @@ export default function Capibility() {
   }, []);
 
   return (
-    <div id="hero" className="bg-[#f5f3ee] min-h-screen">
+    <div id="hero" className="bg-gray-50 min-h-screen">
 
       {/* ================= HERO SECTION ================= */}
       <section
@@ -47,7 +47,7 @@ export default function Capibility() {
             className="block justify-center items-center mb-14 text-2xl sm:text-3xl md:text-4xl lg:text-5xl
                        font-extrabold text-white"
           >
-            Our <span className="text-sky-400">Capabilities</span>
+            Our <span className="text-red-600">Capabilities</span>
           </h1>
 
           {/* <p
@@ -66,7 +66,7 @@ export default function Capibility() {
         <div className="max-w-6xl mx-auto">
           <h2
             data-aos="fade-up"
-            className="text-center text-2xl sm:text-3xl font-bold text-[#091b32] mb-5 md:mb-10"
+            className="text-center text-2xl sm:text-3xl font-bold text-gray-900 mb-5 md:mb-10"
           >
             Capacity at a Glance
           </h2>
@@ -92,7 +92,7 @@ export default function Capibility() {
               <div
                 key={idx}
                 data-aos="zoom-in"
-                className="bg-[#091b32] border border-[#1e3358]
+                className="bg-gray-900 border border-gray-100
                            rounded-xl p-6 text-center shadow-lg
                            
                             hover:shadow-sky-400/30"
@@ -100,10 +100,10 @@ export default function Capibility() {
                 <p className="text-xs uppercase tracking-wide text-sky-300 mb-2">
                   {item.t}
                 </p>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#dbeafe] mb-1">
+                <h3 className="text-2xl sm:text-3xl font-bold text-white mb-1">
                   {item.v}
                 </h3>
-                <p className="text-[#9fb3c8] text-sm">{item.d}</p>
+                <p className="text-gray-300 text-sm">{item.d}</p>
               </div>
             ))}
           </div>
@@ -120,7 +120,7 @@ export default function Capibility() {
 
             {/* Heading */}
             <div className="text-center mb-4 md:mb-12" data-aos="fade-up">
-              <h2 className="text-2xl sm:text-4xl lg:text-4xl font-bold text-[#0c2546]">
+              <h2 className="text-2xl sm:text-4xl lg:text-4xl font-bold text-gray-900">
                 Top Services
               </h2>
             </div>
@@ -129,10 +129,10 @@ export default function Capibility() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-8">
 
               {[
-                { title: "CNC Milling", img: "CNC-Milling.png" },
-                { title: "CNC Turning", img: "CNC-Turning2.jpg" },
-                { title: "Forging", img: "Forging.jpg" },
-                { title: "Casting", img: "Casting.webp" },
+                { title: "CNC Milling", img: "/CNC-Milling.png" },
+                { title: "CNC Turning", img: "/CNC-Turning2.jpg" },
+                { title: "Forging", img: "/Forging.jpg" },
+                { title: "Casting", img: "/Casting.webp" },
               ].map((service, i) => (
                 <div
                   key={i}
@@ -181,7 +181,7 @@ export default function Capibility() {
         </p>
 
         {/* LEFT IMAGE / RIGHT DESCRIPTION */}
-        <section className="w-full py-7 md:py-15 mt-4 md:mt-15 px-4 bg-[#f5f3ee]  min-h-screen">
+        <section className="w-full py-7 md:py-15 mt-4 md:mt-15 px-4 bg-gray-50  min-h-screen">
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 items-center">
 
             {/* Left Image */}
@@ -270,7 +270,7 @@ export default function Capibility() {
               <ul className="space-y-2 text-md md:text-xl md:pl-5 text-gray-600">
                 {["En1A, 1141, 1144, S235, S355", "1018, 1020, 1040, 1045 12L15", "11SMnPb30, 20MnV6, 65-45-12", "20MnCr5, 16MnCr5, 4140, 4340, 8620"].map((item, i) => (
                   <li key={i} className="flex items-start  gap-2">
-                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                     {item}
                   </li>
                 ))}
@@ -286,7 +286,7 @@ export default function Capibility() {
                 {["Aluminium 6061 T6", "Aluminium 7075 T6", "Aluminium 2014", "Aluminium 2024"].map(
                   (item, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                      <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                       {item}
                     </li>
                   )
@@ -307,7 +307,7 @@ export default function Capibility() {
                 key={index}
                 className="py-1 md:py-4 rounded-xl flex items-center md:pl-5 gap-2 text-gray-700 md:font-medium"
               >
-                <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                 {item}
               </div>
             ))}
@@ -325,7 +325,7 @@ export default function Capibility() {
               <ul className="bg-white md:p-6 md:mt-3 mt-0 rounded-xl space-y-2 text-gray-600">
                 {["SS 304", "SS 304L", "SS 316", "SS 316L"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                     {item}
                   </li>
                 ))}
@@ -335,7 +335,7 @@ export default function Capibility() {
               <ul className="bg-white md:p-6 mt-5 md:mt-0 rounded-xl space-y-2 text-gray-600">
                 {["Hastellocy C20", "Inconel 625, 718", "Monel 400 & 500", "17-4 PH, 15-5 PH"].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                     {item}
                   </li>
                 ))}
@@ -345,7 +345,7 @@ export default function Capibility() {
               <ul className="bg-white md:p-6 mt-5 md:mt-0 rounded-xl space-y-2 text-gray-600">
                 {["AISI 400 Series", "Nitronic 50 & 60", "6Al-4V, CP Grades", "SS 316L",].map((item, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-[#091b32] mt-0.5" />
+                    <CheckCircle2 className="md:w-5 w-5 h-5 text-white rounded-full bg-gray-900 mt-0.5" />
                     {item}
                   </li>
                 ))}
@@ -356,7 +356,7 @@ export default function Capibility() {
       </section>
 
       {/*1 LEFT DESCRIPTION / RIGHT IMAGE / */}
-      <section className="w-full py-5 md:py-10 px-4 bg-[#f5f3ee]">
+      <section className="w-full py-5 md:py-10 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
 
           {/* FLEX WRAPPER */}
@@ -443,7 +443,7 @@ export default function Capibility() {
             <div className="flex-1 w-full">
               <div className="w-full h-full rounded-2xl overflow-hidden">
                 <img
-                  src="Why2.jpg"
+                  src="/Why2.jpg"
                   alt="Why Choose AeroPrecise"
                   className="w-full h-full object-cover"
                 />
@@ -506,7 +506,7 @@ export default function Capibility() {
       </section>
 
       {/*3 LEFT DESCRIPTION / RIGHT IMAGE / */}
-      <section className="w-full py-2 md:py-10 pb-5 md:pb-10 px-4 bg-[#f5f3ee]">
+      <section className="w-full py-2 md:py-10 pb-5 md:pb-10 px-4 bg-gray-50">
         <div className="max-w-7xl mx-auto">
 
           {/* FLEX WRAPPER */}
@@ -592,7 +592,7 @@ export default function Capibility() {
             <div className="flex-1 w-full">
               <div className="w-full h-full rounded-2xl overflow-hidden">
                 <img
-                  src="Casting2.jpeg"
+                  src="/Casting2.jpeg"
                   alt="Why Choose AeroPrecise"
                   className="w-full h-full object-cover"
                 />

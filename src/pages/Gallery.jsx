@@ -2,7 +2,6 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
 
-
 const galleryImages = [
   "product4.JPG", "infra11.jpg", "Product4-1.JPG",
   "infra7.jpg", "Product2-1.jpg", "Product2-2.jpg",
@@ -13,76 +12,60 @@ const galleryImages = [
 
 export default function Gallery() {
   useEffect(() => {
-    AOS.init({
-      once: true,
-      offset: 80,
-      easing: "ease-out-cubic",
-    });
+    AOS.init({ once: true, offset: 80, easing: "ease-out-cubic", duration: 700 });
   }, []);
 
   return (
-    <div>
-      {/* HERO SECTION */}
+    <div className="overflow-x-hidden">
+
+      {/* ─── HERO ──────────────────────────────────────────────── */}
       <div
-        data-aos="fade-zoom-in"
-        data-aos-offset="0"
-        data-aos-easing="ease-in-out"
-        data-aos-duration="900"
-        id="hero"
-        className="min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh] 
-              bg-center bg-cover flex items-center justify-center relative"
+        className="relative min-h-[45vh] sm:min-h-[52vh] md:min-h-[60vh] bg-cover bg-center flex items-center justify-center"
         style={{ backgroundImage: "url('Gallery.png')" }}
       >
-        {/* Overlay */}
-        <div
-          data-aos="fade"
-          data-aos-duration="800"
-          className="absolute inset-0 bg-black/60"
-        ></div>
-
-        {/* Title */}
-        <h1
-          data-aos="zoom-in"
-          data-aos-duration="900"
-          className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl 
-                 font-extrabold tracking-wide text-white drop-shadow-lg 
-                 text-center px-4"
-        >
-          Manufacturing <span className="text-blue-400">Gallery</span>
-        </h1>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/50" />
+        <div className="relative z-10 text-center px-4" data-aos="fade-up">
+          <span className="hero-badge">Our Work</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            Manufacturing <span className="text-red-400">Gallery</span>
+          </h1>
+        </div>
       </div>
-      {/* GALLERY SECTION */}
-      <section className="w-full py-4 md:py-7 sm:py-16 px-4 bg-white">
+
+      {/* ─── GALLERY GRID ──────────────────────────────────────── */}
+      <section className="bg-white py-14 md:py-20 px-4">
         <div className="max-w-7xl mx-auto">
-          {/* HYDROBENZ STYLE GRID */}
+          <div className="text-center mb-12" data-aos="fade-up">
+            <div className="section-divider" />
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">Our Work in Action</h2>
+            <p className="text-gray-500 mt-3">A glimpse into our precision manufacturing capabilities</p>
+          </div>
+
           <div
-            className="
-          grid 
-          grid-cols-1 
-          sm:grid-cols-2 
-          lg:grid-cols-3
-          auto-rows-[220px] sm:auto-rows-[240px] lg:auto-rows-[260px]
-          gap-4"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
+              auto-rows-[220px] sm:auto-rows-[240px] lg:auto-rows-[260px] gap-4"
           >
-            {galleryImages.map((img, index) => {
-              const isMiddleColumn = index % 3 === 1;
+            {galleryImages.map((img, i) => {
+              const isMid = i % 3 === 1;
               return (
                 <div
-                  key={index}
+                  key={i}
                   data-aos="fade-up"
-                  data-aos-delay={(index % 6) * 100}
-                  data-aos-duration="600"
-                  data-aos-once="true"
-                  className={`relative rounded-2xl shadow-xl border border-gray-200 overflow-hidden 
-                ${isMiddleColumn ? "md:row-span-2" : ""}`}
+                  data-aos-delay={(i % 6) * 80}
+                  className={`relative rounded-2xl overflow-hidden shadow-md border border-gray-100 group
+                    ${isMid ? "md:row-span-2" : ""}`}
                 >
                   <img
                     src={`/${img}`}
-                    alt={`Gallery ${index + 1}`}
+                    alt={`Gallery ${i + 1}`}
                     loading="lazy"
-                    className="w-full h-full md:w-full md:h-full object-cover 
-                           transition-transform duration-500 hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
+                  {/* hover overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute bottom-3 left-3 text-white text-xs font-semibold bg-red-600/90 px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+                    Precision Part {i + 1}
+                  </div>
                 </div>
               );
             })}

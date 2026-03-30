@@ -1,180 +1,138 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+const LINKS = [
+  { label: "Home",               to: "/" },
+  { label: "About Us",           to: "/AboutUs" },
+  { label: "Infrastructure",     to: "/Infrastructure" },
+  { label: "Quality",            to: "/Quality" },
+  { label: "Capability",         to: "/capibility" },
+  { label: "Industries We Serve",to: "/valueablepartner" },
+  { label: "Gallery",            to: "/Gallery" },
+];
+
 export default function CncNav() {
-  const [scrolled, setScrolled] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [scrolled,  setScrolled]  = useState(false);
+  const [menuOpen,  setMenuOpen]  = useState(false);
+  const navigate   = useNavigate();
+  const location   = useLocation();
 
-
-  /* ---------------- Scroll Effect ---------------- */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  /* close mobile menu on route change */
+  useEffect(() => { setMenuOpen(false); }, [location.pathname]);
 
   const go = (path) => {
     navigate(path);
     window.scrollTo({ top: 0, behavior: "auto" });
   };
 
-  const NavItem = ({ label, to, go, activePath }) => {
-    const isActive = activePath === to;
-
-    return (
-      <button
-        onClick={() => go(to)}
-        className={`
-        cursor-pointer
-        relative text-xs md:text-sm lg:text-lg font-medium
-        transition-all duration-300
-        ${isActive ? "text-sky-300" : "text-white hover:text-sky-300"}
-        after:absolute after:left-0 after:-bottom-1
-        after:h-[2px] after:bg-sky-300
-        after:transition-all after:duration-300
-        ${isActive ? "" : "after:w-0 hover:after:w-full"}
-      `}
-      >
-        {label}
-      </button>
-    );
-  };
-
   return (
     <>
-      {/* ================= NAVBAR ================= */}
       <nav
-        className={`fixed top-0 inset-x-0 z-[9999]
-        transition-all duration-300
-        ${scrolled ? "bg-[#091b32]/95 shadow-md" : "bg-[#091b32]"}`}
+        className={`fixed top-0 inset-x-0 z-[9999] transition-all duration-300
+          ${scrolled
+            ? "bg-white/95 backdrop-blur-md shadow-lg shadow-gray-200/60 border-b border-gray-100"
+            : "bg-white border-b border-gray-100"}`}
       >
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center h-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center h-16 lg:h-18">
 
-            {/* -------- LOGO -------- */}
-            <div
+            {/* LOGO */}
+            <button
               onClick={() => go("/")}
-              className="flex items-center cursor-pointer shrink-0"
+              className="flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <img
-                src="/Logo3.png"
+                src="/Logo4.png"
                 alt="Shree Industries"
-                className="h-9 sm:h-16 md:h-13 lg:h-12 w-auto max-w-[120px] object-contain"
+                className="h-12 lg:h-14 w-auto object-contain"
               />
-            </div>
-            {/* -------- DESKTOP MENU -------- */}
-            <div className="hidden md:flex flex-1 justify-center gap-3 lg:gap-10">
-              <div className="cursor-pointer"><NavItem label="Home" to="/" go={go} activePath={location.pathname} /></div>
-              <NavItem label="About Us" to="/AboutUs" go={go} activePath={location.pathname} />
-              <NavItem label="Infrastructure" to="/Infrastructure" go={go} activePath={location.pathname} />
-              <NavItem label="Quality" to="/Quality" go={go} activePath={location.pathname} />
-              <NavItem label="Capability" to="/capibility" go={go} activePath={location.pathname} />
-              <NavItem label="Industries We Serve" to="/valueablepartner" go={go} activePath={location.pathname} />
-              <NavItem label="Gallery" to="/Gallery" go={go} activePath={location.pathname} />
+            </button>
+
+            {/* DESKTOP LINKS */}
+            <div className="hidden lg:flex flex-1 justify-center items-center gap-1 xl:gap-2">
+              {LINKS.map(({ label, to }) => {
+                const active = location.pathname === to ||
+                  (to !== "/" && location.pathname.toLowerCase().startsWith(to.toLowerCase()));
+                return (
+                  <button
+                    key={to}
+                    onClick={() => go(to)}
+                    className={`nav-link cursor-pointer px-3 py-1.5 text-sm xl:text-[0.92rem] font-semibold rounded-md transition-colors duration-200
+                      ${active
+                        ? "text-red-600 active"
+                        : "text-gray-700 hover:text-red-600 hover:bg-red-50"}`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* -------- DESKTOP CONTACT -------- */}
-            <div className="hidden md:block shrink-0">
+            {/* DESKTOP CTA */}
+            <div className="hidden lg:flex shrink-0 ml-4">
               <button
                 onClick={() => go("/contact")}
-                className="px-3 py-1.5 cursor-pointer text-xs md:text-sm font-semibold text-white bg-[#3a92d1]
-                           rounded-md hover:bg-sky-700 transition"
+                className="btn-primary text-sm px-5 py-2 rounded-lg"
               >
-                Contact
+                Contact Us
               </button>
             </div>
 
-            {/* -------- MOBILE MENU -------- */}
-            <MobileMenu go={go} />
+            {/* MOBILE HAMBURGER */}
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+              className="lg:hidden ml-auto w-10 h-10 flex flex-col justify-center items-center gap-1.5 rounded-lg hover:bg-gray-100 transition"
+            >
+              <span className={`block w-5 h-0.5 bg-gray-800 transition-all duration-300 ${menuOpen ? "rotate-45 translate-y-2" : ""}`} />
+              <span className={`block w-5 h-0.5 bg-gray-800 transition-all duration-200 ${menuOpen ? "opacity-0" : ""}`} />
+              <span className={`block w-5 h-0.5 bg-gray-800 transition-all duration-300 ${menuOpen ? "-rotate-45 -translate-y-2" : ""}`} />
+            </button>
+          </div>
+        </div>
+
+        {/* MOBILE DROPDOWN */}
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out
+            ${menuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}
+        >
+          <div className="bg-white border-t border-gray-100 shadow-lg px-4 py-4 space-y-1">
+            {LINKS.map(({ label, to }) => {
+              const active = location.pathname === to ||
+                (to !== "/" && location.pathname.toLowerCase().startsWith(to.toLowerCase()));
+              return (
+                <button
+                  key={to}
+                  onClick={() => go(to)}
+                  className={`w-full text-left px-4 py-3 rounded-xl font-medium text-base transition
+                    ${active
+                      ? "bg-red-50 text-red-600"
+                      : "text-gray-700 hover:bg-gray-50 hover:text-red-600"}`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+            <div className="pt-2">
+              <button
+                onClick={() => go("/contact")}
+                className="btn-primary w-full justify-center text-base rounded-xl"
+              >
+                Contact Us
+              </button>
+            </div>
           </div>
         </div>
       </nav>
 
-      {/* Spacer */}
-      <div className="h-16"></div>
+      {/* SPACER */}
+      <div className="h-16 lg:h-18" />
     </>
   );
 }
-
-/* ================= SUB COMPONENTS ================= */
-
-/* ✅ DESKTOP MENU ITEM WITH UNDERLINE */
-const NavItem = ({ label, to, go }) => (
-  <button
-    onClick={() => go(to)}
-    className="
-      relative text-white text-xs md:text-sm lg:text-lg font-medium
-      transition-colors duration-300
-      hover:text-sky-300
-      after:absolute after:left-0 after:-bottom-1
-      after:h-[2px] after:w-0 after:bg-sky-300
-      after:transition-all after:duration-300
-      hover:after:w-full
-    "
-  >
-    {label}
-  </button>
-);
-
-/* -------- MOBILE MENU -------- */
-const MobileMenu = ({ go }) => {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <>
-      {/* Hamburger Icon */}
-      <button
-        onClick={() => setOpen(!open)}
-        className="md:hidden ml-auto text-white text-2xl">
-        {open ? "✕" : "☰"}
-      </button>
-
-      {/* Mobile Dropdown */}
-      <div
-        className={`lg:hidden absolute left-0 right-0 top-16 bg-[#091b32]
-        transition-all duration-200
-        ${open ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"}`}
-      >
-        <div className="flex flex-col px-6 py-4 gap-4 text-center">
-          <MobileItem label="Home" to="/" go={go} close={() => setOpen(false)} />
-          <MobileItem label="About Us" to="/AboutUs" go={go} close={() => setOpen(false)} />
-          <MobileItem label="Infrastructure" to="/Infrastructure" go={go} close={() => setOpen(false)} />
-          <MobileItem label="Quality" to="/Quality" go={go} close={() => setOpen(false)} />
-          <MobileItem label="Capability" to="/capibility" go={go} close={() => setOpen(false)} />
-          <MobileItem label="Industries We Serve" to="/valueablepartner" go={go} close={() => setOpen(false)} />
-          <MobileItem label="Gallery" to="/Gallery" go={go} close={() => setOpen(false)} />
-
-          <button
-            onClick={() => {
-              setOpen(false);
-              go("/contact");
-            }}
-            className="w-full bg-sky-400 text-white py-2 rounded-md hover:bg-sky-700 transition"
-          >
-            Contact
-          </button>
-        </div>
-      </div>
-    </>
-  );
-};
-
-/* ✅ MOBILE MENU ITEM WITH UNDERLINE */
-const MobileItem = ({ label, to, go, close }) => (
-  <button
-    onClick={() => {
-      close();
-      go(to);
-    }}
-    className="
-      relative self-center text-white text-base
-      hover:text-sky-300 transition
-      after:block after:h-[2px] after:w-0 after:mx-auto
-      after:bg-sky-300 after:transition-all after:duration-300
-      hover:after:w-1/2
-    "
-  >
-    {label}
-  </button>
-);

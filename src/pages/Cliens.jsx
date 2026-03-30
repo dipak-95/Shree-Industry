@@ -13,39 +13,39 @@ export default function Clients() {
     const industries = [
         {
             title: "Automotive Industry",
-            image: "Automotive.webp",
+            image: "/Automotive.webp",
             icon: <Car size={40} />, // 🚗 Automotive (perfect match)
         },
         {
             title: "Valve & Flow Control Manufacturers",
-            image: "Valve.webp",
+            image: "/Valve.webp",
             icon: <Sliders size={40} />, // 🎛️ Flow / Control systems
         },
         {
             title: "Machine Tool Manufacturers",
-            image: "Manufacturers.webp",
+            image: "/Manufacturers.webp",
             icon: <Cog size={40} />, // ⚙️ Machines / Tools
         },
         {
             title: "Hydraulic Equipment Manufacturers",
-            image: "Hydroulic.jpg",
+            image: "/Hydroulic.jpg",
             icon: <Droplet size={40} />, // 💧 Hydraulics / Fluid power
         },
         {
             title: "Pump Manufacturers",
-            image: "Pump.webp",
+            image: "/Pump.webp",
             icon: <Gauge size={40} />, // 📈 Pressure / Flow / Pumps
         },
         {
             title: "Fasteners & Precision Component Manufacturers",
-            image: "Fasteners.jpg",
+            image: "/Fasteners.jpg",
             icon: <Bolt size={40} />, // 🔩 Fasteners / Precision parts
         },
     ];
 
 
     return (
-        <div id="hero" className="bg-[#f5f3ee] text-[#1a1a1a] overflow-x-hidden">
+        <div id="hero" className="bg-gray-50 text-[#1a1a1a] overflow-x-hidden">
 
             {/* HERO SECTION */}
             <div
@@ -54,7 +54,7 @@ export default function Clients() {
                 data-aos-easing="ease-in-out"
                 data-aos-duration="1000"
                 className="min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh] bg-cover bg-center flex items-center justify-center relative"
-                style={{ backgroundImage: "url('partner.jpg')" }}
+                style={{ backgroundImage: "url('/partner.jpg')" }}
             >
                 <div
                     data-aos="zoom-out"
@@ -66,7 +66,7 @@ export default function Clients() {
                     className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl
           font-extrabold tracking-wide text-white drop-shadow-lg text-center px-4"
                 >
-                    Industries We <span className="text-blue-400">Serve</span>
+                    Industries We <span className="text-red-500">Serve</span>
                 </h1>
             </div>
             <div className="max-w-7xl  mx-auto px-4 sm:px-6 lg:px-8">
@@ -74,13 +74,13 @@ export default function Clients() {
                 <section className="mt-6 md:mt-5" data-aos="fade-up">
 
                     {/* Heading */}
-                    <h2 className="text-center text-xl md:text-[40px] font-bold text-[#0c2546] mb-4 md:mb-8">
+                    <h2 className="text-center text-xl md:text-[40px] font-bold text-gray-900 mb-4 md:mb-8">
                         Trusted by Leading Industries
                     </h2>
 
                     {/* Paragraph Box */}
-                    <p className="max-w-8xl mx-auto text-lg md:text-xl text-white 
-                bg-[#0c2546] p-6 md:p-8 rounded-2xl leading-relaxed">
+                    <p className="max-w-8xl mx-auto text-lg md:text-xl text-gray-800 
+                bg-white p-6 md:p-8 rounded-2xl leading-relaxed">
 
                         <div className="flex"><p className="text-xl md:text-3xl">•</p><p className="ml-3 md:mt-1">Shree industries is proud to collaborate with leading industrial, engineering,
                             and manufacturing organizations across diverse sectors.</p></div>
@@ -98,7 +98,7 @@ export default function Clients() {
                     <div className="max-w-7xl mx-auto px-4">
                         {/* Heading */}
                         <div className="text-center mb-4 md:mb-7">
-                            <h2 className="text-xl md:text-3xl sm:text-4xl font-bold text-[#091b32]">
+                            <h2 className="text-xl md:text-3xl sm:text-4xl font-bold text-gray-900">
                                 Industries We Serve
                             </h2>
                             <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
@@ -121,7 +121,7 @@ export default function Clients() {
                                     {/* Dark overlay ONLY on hover */}
                                     <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-500" />
                                     {/* Title + Icon (ALWAYS visible) */}
-                                    <div className="relative z-10 h-full flex flex-col items-center justify-center text-[#091b32] group-hover:text-white transition duration-500 hover:scale-110 transition-transform
+                                    <div className="relative z-10 h-full flex flex-col items-center justify-center text-gray-900 group-hover:text-white transition duration-500 hover:scale-110 transition-transform
 ">
                                         <div className="mb-3">
                                             {item.icon}
@@ -151,10 +151,10 @@ export default function Clients() {
                 </section>
                 {/* SECTION 3 — PARTNERSHIP MESSAGE */}
                 <section className="py-7 md:py-10" data-aos="fade-up">
-                    <h3 className="text-center text-lg md:text-[35px] font-bold mb-5 text-[#0c2546]">
+                    <h3 className="text-center text-lg md:text-[35px] font-bold mb-5 text-gray-900">
                         Built on Trust, Quality & Long-Term Collaboration
                     </h3>
-                    <div className="max-w-8xl mx-auto bg-[#0c2546] text-white p-8 md:p-10 rounded-3xl shadow-xl">
+                    <div className="max-w-8xl mx-auto bg-gray-900 text-white p-8 md:p-10 rounded-3xl shadow-xl">
                         <div className="flex"><p className="text-xl md:text-3xl">•</p>
                             <p className="ml-3 md:mt-1 text-lg md:text-xl leading-relaxed">
                                 We believe that strong partnerships are built on transparency, consistent
@@ -175,7 +175,7 @@ export default function Clients() {
                 {/* SECTION 4 — OPTIONAL TESTIMONIALS */}
                 <section className="rounded-2xl shadow-xl py-4 bg-white mb-6 md:mb-8" data-aos="fade-up">
 
-                    <h2 className="text-center text-xl md:text-[40px] font-bold text-[#0c2546] mb-2">
+                    <h2 className="text-center text-xl md:text-[40px] font-bold text-gray-900 mb-2">
                         What Our Clients Say
                     </h2>
 
@@ -196,7 +196,7 @@ export default function Clients() {
                             {[
                                 {
                                     name: "Bhavani Industries India LLP",
-                                    text: "AeroPrecise consistently delivers high-precision machining with exceptional reliability and disciplined service."
+                                    text: "Shree Industries consistently delivers high-precision machining with exceptional reliability and disciplined service."
                                 },
                                 {
                                     name: "Hydrobenz",
@@ -204,7 +204,7 @@ export default function Clients() {
                                 },
                                 {
                                     name: "Silver Pumps and Motors",
-                                    text: "Outstanding quality and timely delivery. AeroPrecise understands modern manufacturing needs exceptionally well."
+                                    text: "Outstanding quality and timely delivery.Shree Industries understands modern manufacturing needs exceptionally well."
                                 },
                                 {
                                     name: "Jyoti CNC Automation Limited",
@@ -212,24 +212,24 @@ export default function Clients() {
                                 },
                                 {
                                     name: "FTI • Fine Thread Form Industries",
-                                    text: "AeroPrecise’s engineering capability and consistency have strengthened our production quality significantly."
+                                    text: "Shree Industries engineering capability and consistency have strengthened our production quality significantly."
                                 },
                             ]
                                 // Duplicate list
-                                .concat([
-                                    { name: "Bhavani Industries India LLP", text: "AeroPrecise consistently delivers high-precision machining with exceptional reliability and disciplined service." },
-                                    { name: "Hydrobenz", text: "Their machining accuracy and process transparency make them a trusted supplier for critical engineering components." },
-                                    { name: "Silver Pumps and Motors", text: "Outstanding quality and timely delivery. AeroPrecise understands modern manufacturing needs exceptionally well." },
-                                    { name: "Jyoti CNC Automation Limited", text: "Their quality systems match global benchmarks. A valuable and dependable long-term machining partner." },
-                                    { name: "FTI • Fine Thread Form Industries", text: "AeroPrecise’s engineering capability and consistency have strengthened our production quality significantly." },
-                                ])
+                                // .concat([
+                                //     { name: "Bhavani Industries India LLP", text: "Shree Industries consistently delivers high-precision machining with exceptional reliability and disciplined service." },
+                                //     { name: "Hydrobenz", text: "Their machining accuracy and process transparency make them a trusted supplier for critical engineering components." },
+                                //     { name: "Silver Pumps and Motors", text: "Outstanding quality and timely delivery. Shree Industries understands modern manufacturing needs exceptionally well." },
+                                //     { name: "Jyoti CNC Automation Limited", text: "Their quality systems match global benchmarks. A valuable and dependable long-term machining partner." },
+                                //     { name: "FTI • Fine Thread Form Industries", text: "Shree Industries engineering capability and consistency have strengthened our production quality significantly." },
+                                // ])
                                 .map((item, i) => (
                                     <div
                                         key={i}
                                         className="
                                          w-40 md:w-94 min-w-[260px] sm:min-w-[320px] 
                                         rounded-2xl p-4 md:p-6 flex-shrink-0
-                                        backdrop-blur-xl bg-[#0c2546]/95
+                                        backdrop-blur-xl bg-gray-900/95
                                     border-white/10 shadow-lg relative
                                         transition-all duration-300 ease-out
                                         hover:-translate-y-3"

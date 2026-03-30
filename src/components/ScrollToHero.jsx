@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 export default function ScrollToHero() {
   const [progress, setProgress] = useState(0);
@@ -7,57 +8,27 @@ export default function ScrollToHero() {
   useEffect(() => {
     const onScroll = () => {
       const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      const scrolled = (scrollTop / docHeight) * 100;
-      setProgress(scrolled);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress((scrollTop / docHeight) * 100);
       setShow(scrollTop > 300);
     };
-
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToHero = () => {
-    const hero = document.getElementById("hero");
-    if (hero) {
-      hero.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <button
-      onClick={scrollToHero}
-      aria-label="Go to hero section"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label="Back to top"
       style={{
-        background: `
-          conic-gradient(
-            #38bdf8 ${progress}%,
-            rgba(255,255,155,0.15) ${progress}%
-          )
-        `,
+        background: `conic-gradient(#dc2626 ${progress}%, rgba(220,38,38,0.15) ${progress}%)`,
       }}
-      className={`
-        fixed bottom-6 right-6 z-[9999]
-        w-12 h-12 rounded-full cursor-pointer
-        flex items-center justify-center
-        transition-all duration-300
-        ${show ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}
-      `}
+      className={`fixed bottom-20 right-5 z-[9998] w-12 h-12 rounded-full cursor-pointer
+        flex items-center justify-center transition-all duration-300
+        ${show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
     >
-      {/* Inner Button */}
-      <span
-        className="
-          w-10 h-10 rounded-full
-          bg-[#091b32] text-white
-          flex items-center justify-center
-          text-lg font-semibold
-          shadow-md
-          hover:bg-gray-800 transition
-        "
-      >
-        ↑
+      <span className="w-9 h-9 rounded-full bg-white text-red-600 flex items-center justify-center shadow-md hover:bg-red-600 hover:text-white transition">
+        <ArrowUp size={16} />
       </span>
     </button>
   );

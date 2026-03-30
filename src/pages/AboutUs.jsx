@@ -2,167 +2,124 @@ import AOS from "aos";
 import { FaUserTie } from "react-icons/fa";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
-import { Target, Eye, HelpCircle, Factory } from "lucide-react";
-import { FaC } from "react-icons/fa6";
+import { Target, Eye, HelpCircle, Factory, CheckCircle2 } from "lucide-react";
 
+const MILESTONES = [
+  {
+    year: "2022", title: "Journey Began", align: "left",
+    points: ["Factory established", "Started with 1 CNC Machine", "Foundation set for precision manufacturing"],
+  },
+  {
+    year: "2023", title: "Expansion Phase", align: "right",
+    points: ["Added 1 CNC Machine", "Production demand increased", "Team started expanding"],
+  },
+  {
+    year: "2024", title: "Technological Growth", align: "left",
+    points: ["Acquired 1 VMC Machine", "Advanced machining capability", "Efficiency improved"],
+  },
+  {
+    year: "2025", title: "Major Expansion & Leadership", align: "right", highlight: true,
+    points: ["Total CNC Machines: 4", "Team strength: 12", "MD: Mehul P. Devaliya", "ED: Piyush P. Devaliya"],
+  },
+];
+
+const WHY = [
+  "High-Precision Machining",
+  "Reliable Quality Control",
+  "Modern Manufacturing Technology",
+  "Custom Engineering Solutions",
+  "On-Time & Efficient Production",
+  "Trusted Industry Partner",
+];
 
 export default function AboutUs() {
-  /* ================= MILESTONE COMPONENT ================= */
-  const Milestone = ({ year, title, points, align = "left", highlight }) => (
-    <div
-      data-aos={align === "left" ? "fade-right" : "fade-left"}
-      className={`relative md:w-1/2 px-4 md:px-6
-        ${align === "left"
-          ? "md:pr-12 md:text-right"
-          : "md:pl-12 md:text-left md:ml-auto"}`}
-    >
-      {/* DOT */}
-      <div
-        className={`hidden md:block absolute top-7
-          ${align === "left" ? "right-[-8px]" : "left-[-8px]"}
-          w-4 h-4 rounded-full
-          ${highlight ? "bg-sky-400" : "bg-sky-500"}`}
-      />
-
-      {/* CARD */}
-      <div className="bg-[#0c2546] border border-[#1e3358]
-                      rounded-xl p-5 shadow-lg">
-        <span className="text-sky-400 font-semibold text-sm">{year}</span>
-
-        <h3 className="text-lg font-bold text-[#dbeafe] mb-2">
-          {title}
-        </h3>
-
-        <ul className="text-[#9fb3c8] text-sm space-y-1">
-          {points.map((item, idx) => (
-            <li key={idx}>• {item}</li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
   useEffect(() => {
-    AOS.init({ duration: 900, easing: "ease-out", once: true });
+    AOS.init({ duration: 800, easing: "ease-out", once: true, offset: 60 });
   }, []);
 
   return (
-    <div id="hero" className="bg-[#f5f3ee] text-[#1a1a1a] overflow-x-hidden">
+    <div className="overflow-x-hidden">
 
-      {/* HERO SECTION */}
+      {/* ─── HERO ──────────────────────────────────────────────── */}
       <div
-        data-aos="fade-zoom-in"
-        className="min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh] bg-cover bg-center flex items-center justify-center relative"
+        className="relative min-h-[45vh] sm:min-h-[52vh] md:min-h-[60vh] bg-cover bg-center flex items-center justify-center"
         style={{ backgroundImage: "url('/who2.jpg')" }}
       >
-        <div className="absolute inset-0 bg-black/60"></div>
-
-        <h1
-          data-aos="zoom-in"
-          className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-wide text-white drop-shadow-lg text-center px-4"
-        >
-          About <span className="text-blue-400">Us</span>
-        </h1>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 to-black/50" />
+        <div className="relative z-10 text-center px-4" data-aos="fade-up">
+          <span className="hero-badge">Who We Are</span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            About <span className="text-red-400">Us</span>
+          </h1>
+        </div>
       </div>
 
-      {/* ✅ ================= OUR MILESTONES (FIXED POSITION) ================= */}
-      <section className="bg-[#f5f3ee] py-3 md:py-8 md:px-4">
-        <h2
-          className="text-center text-2xl sm:text-3xl font-bold
-                 text-[#0c2546] mb-6 md:mb-10"
-          data-aos="fade-up"
-        >
-          Our Milestones
-        </h2>
+      {/* ─── OUR MILESTONES ────────────────────────────────────── */}
+      <section className="bg-gray-50 py-16 md:py-24 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12" data-aos="fade-up">
+            <div className="section-divider" />
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">Our Milestones</h2>
+            <p className="text-gray-500 mt-3">A journey of growth, precision, and commitment</p>
+          </div>
 
-        <div className="relative max-w-7xl md:mx-auto">
-          <div className="hidden md:block absolute left-1/2 top-0 h-full
-                          w-0.5 bg-sky-400/30 -translate-x-1/2" />
+          {/* TIMELINE */}
+          <div className="relative">
+            {/* centre line (desktop) */}
+            <div className="hidden md:block absolute left-1/2 top-0 h-full w-0.5 bg-gradient-to-b from-red-200 via-red-400 to-red-200 -translate-x-1/2" />
 
-          <div className="space-y-2 md:space-y-12">
-            <Milestone
-              year="2022"
-              title="Journey Began"
-              points={[
-                "Factory established",
-                "Started with 1 CNC Machine",
-                "Foundation set for precision manufacturing",
-              ]}
-            />
+            <div className="space-y-8">
+              {MILESTONES.map((m, i) => (
+                <div
+                  key={i}
+                  data-aos={m.align === "left" ? "fade-right" : "fade-left"}
+                  className={`relative md:w-[48%] ${m.align === "right" ? "md:ml-auto" : ""}`}
+                >
+                  {/* dot */}
+                  <div
+                    className={`hidden md:flex absolute top-6 w-4 h-4 rounded-full border-2 border-white shadow-md items-center justify-center
+                      ${m.highlight ? "bg-red-600" : "bg-red-400"}
+                      ${m.align === "left" ? "right-[-34px]" : "left-[-34px]"}`}
+                  />
 
-            <Milestone
-              year="2023"
-              title="Expansion Phase"
-              align="right"
-              points={[
-                "Added 1 CNC Machine",
-                "Production demand increased",
-                "Team started expanding",
-              ]}
-            />
-
-            <Milestone
-              year="2024"
-              title="Technological Growth"
-              points={[
-                "Acquired 1 VMC Machine",
-                "Advanced machining capability",
-                "Efficiency improved",
-              ]}
-            />
-            <Milestone
-              year="2025"
-              title="Major Expansion & Leadership"
-              align="right"
-              highlight
-              points={[
-                "Total CNC Machines: 4",
-                "Team strength: 12",
-                "MD: Mehul P. Devaliya",
-                "ED: Piyush P. Devaliya",
-              ]}
-            />
+                  <div className={`bg-white rounded-2xl p-6 shadow-md border-l-4 ${m.highlight ? "border-red-600" : "border-red-300"} hover:shadow-xl transition-shadow`}>
+                    <span className={`inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3 ${m.highlight ? "bg-red-600 text-white" : "bg-red-50 text-red-600"}`}>
+                      {m.year}
+                    </span>
+                    <h3 className="text-lg font-bold text-gray-900 mb-3">{m.title}</h3>
+                    <ul className="space-y-1.5">
+                      {m.points.map((p, j) => (
+                        <li key={j} className="flex items-center gap-2 text-gray-600 text-sm">
+                          <CheckCircle2 size={14} className="text-red-500 shrink-0" /> {p}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
-      {/* CONTENT WRAPPER */}
+
+      {/* ─── CONTENT SECTIONS ──────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-
-        {/* SECTION 1 */}
-        <section className="py-1 md:py-5 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center overflow-visible">
-          <div
-            data-aos="fade-right"
-            className="
-                  rounded-xl shadow-xl
-                  overflow-hidden   
-                  w-full
-                  h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px]
-                  order-2 md:order-1
-                "
-          >
-            <img
-              src="/who4.jpg"
-              className="
-                    w-full h-full
-                    rounded-xl
-                    object-cover
-                    transition-transform
-                    duration-700
-                    ease-out
-                    hover:scale-110
-                  "
-              alt="Who We Are"
-            />
+        {/* WHO WE ARE */}
+        <section className="py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div data-aos="fade-right" className="relative rounded-2xl overflow-hidden shadow-2xl order-2 md:order-1">
+            <img src="/who4.jpg" alt="Who We Are" className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-700 hover:scale-105" />
           </div>
-
-
           <div data-aos="fade-left" className="order-1 md:order-2">
-            <div className="flex gap-2 md:gap-4 md:h-12 md:mb-5 text-[#0c2546]"><HelpCircle className="mt-0.5 md:mt-2 md:w-8 md:h-8"/>
-            <h2 className="text-xl sm:text-3xl md:text-[35px] lg:text-[38px] font-bold mb-4">
-              Who We Are
-            </h2></div>
-            <div className="space-y-4 text-gray-700 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
-              <p>Established in the year 2022 in Rajkot, Gujarat, “Shree Industries”.</p>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-600">
+                <HelpCircle size={22} />
+              </div>
+              <div className="section-divider-left !mb-0" style={{ margin: 0 }} />
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">Who We Are</h2>
+            <div className="space-y-4 text-gray-600 text-base sm:text-lg leading-relaxed">
+              <p>Established in the year 2022 in Rajkot, Gujarat, <strong className="text-gray-900">"Shree Industries"</strong>.</p>
               <p>
                 We are a trusted precision manufacturing partner delivering high-accuracy CNC components for every industry.
                 Our focus is quality, reliability, and unmatched engineering excellence.
@@ -171,162 +128,101 @@ export default function AboutUs() {
           </div>
         </section>
 
-        {/* SECTION 2 */}
-        <section className="py-4 md:py-5 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center overflow-visible">
-          <div data-aos="fade-right" className="order-1 md:order-1">
-            <div className="flex gap-2 md:gap-4 md:h-12 md:mb-5 text-[#0c2546]"><Target className="mt-0.5 md:mt-2 md:w-8 md:h-8"/>
-            <h2 className="text-xl sm:text-3xl md:text-[35px] lg:text-[38px] font-bold  mb-4">
-              Our Mission
-            </h2></div>
-
-            <div className="space-y-4 text-gray-700 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
+        {/* OUR MISSION */}
+        <section className="py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-gray-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 rounded-3xl">
+          <div data-aos="fade-right">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-600">
+                <Target size={22} />
+              </div>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">Our Mission</h2>
+            <div className="space-y-4 text-gray-600 text-base sm:text-lg leading-relaxed">
               <p>We visualize a future fueled by innovation & global manufacturing excellence.</p>
-              <p>
-                Our mission is to deliver world-class precision components through advanced machining, strict quality control, and continuous innovation.
-              </p>
-              <p>
-                We aim to be the most reliable manufacturing partner for industries that demand accuracy and excellence.
-              </p>
+              <p>Our mission is to deliver world-class precision components through advanced machining, strict quality control, and continuous innovation.</p>
+              <p>We aim to be the most reliable manufacturing partner for industries that demand accuracy and excellence.</p>
             </div>
           </div>
-
-          <div
-            data-aos="fade-left"
-            className="rounded-xl shadow-xl overflow-hidden w-full
-             h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] order-2 md:order-2">
-            <img
-              src="/vision2.png"
-              className="w-full rounded-xl h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
-              alt="Mission"
-            />
+          <div data-aos="fade-left" className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <img src="/vision2.png" alt="Mission" className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-700 hover:scale-105" />
           </div>
         </section>
 
-        {/* SECTION 3 */}
-        <section className="py-2 md:py-5 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center overflow-visible">
-          <div
-            data-aos="fade-right"
-            className="rounded-xl shadow-xl overflow-hidden w-full
-             h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] order-2 md:order-1">
-            <img
-              src="/mission.jpg"
-              className="w-full rounded-xl h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
-              alt="Vision"
-            />
+        {/* OUR VISION */}
+        <section className="py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+          <div data-aos="fade-right" className="relative rounded-2xl overflow-hidden shadow-2xl order-2 md:order-1">
+            <img src="/mission.jpg" alt="Vision" className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-700 hover:scale-105" />
           </div>
-
           <div data-aos="fade-left" className="order-1 md:order-2">
-            <div className="flex gap-2 md:gap-4 md:h-12 md:mb-5 text-[#0c2546]"><Eye className="mt-0.5 md:mt-2 md:w-8 md:h-8"/>      
-            <h2 className="text-xl sm:text-3xl md:text-[35px] lg:text-[38px] font-bold mb-4">
-              Our Vision
-            </h2></div>
-
-            <div className="space-y-4 text-gray-700 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
-              <p>
-                Our vision is to become a global leader in precision engineering, known for unmatched accuracy, innovation, and reliability.
-                We aim to build a future where world-class manufacturing is delivered with Indian excellence.
-              </p>
-
-              <p className="font-semibold">We are committed to excellence by combining:</p>
-              <ul className="list-disc ml-6 space-y-1">
-                <li>Exceptional Expertise</li>
-                <li>Advanced Technology</li>
-                <li>Cost-Effective Production</li>
-                <li>Versatile Manufacturing Capabilities</li>
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-600">
+                <Eye size={22} />
+              </div>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">Our Vision</h2>
+            <div className="space-y-4 text-gray-600 text-base sm:text-lg leading-relaxed">
+              <p>Our vision is to become a global leader in precision engineering, known for unmatched accuracy, innovation, and reliability.</p>
+              <p className="font-semibold text-gray-800">We are committed to excellence by combining:</p>
+              <ul className="space-y-2 ml-2">
+                {["Exceptional Expertise","Advanced Technology","Cost-Effective Production","Versatile Manufacturing Capabilities"].map(v => (
+                  <li key={v} className="flex items-center gap-2">
+                    <CheckCircle2 size={16} className="text-red-500 shrink-0" />
+                    <span>{v}</span>
+                  </li>
+                ))}
               </ul>
-
               <p>We deliver engineering accuracy industries trust.</p>
             </div>
           </div>
         </section>
 
-        {/* SECTION 4 */}
-        <section className="py-3 md:py-5 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 items-center overflow-visible">
-          <div data-aos="fade-right" className="order-1 md:order-1">
-            <div className="flex gap-2 md:gap-4 md:h-12 md:mb-5 text-[#0c2546]"><Factory className=" md:mt-2 md:w-8 md:h-8"/>         
-              <h2 className="text-xl sm:text-3xl md:text-[35px] lg:text-[38px] font-bold mb-4">
-              Why Shree Industries?
-            </h2></div>
-
-            <div className="space-y-2 text-gray-700 text-base sm:text-lg md:text-xl font-medium leading-relaxed">
-              <p>✔ High-Precision Machining</p>
-              <p>✔ Reliable Quality Control</p>
-              <p>✔ Modern Manufacturing Technology</p>
-              <p>✔ Custom Engineering Solutions</p>
-              <p>✔ On-Time & Efficient Production: </p>
-              <p>✔ Trusted Industry Partner</p>
-
-              <p>
-                Shree Industries stands for trust, precision, and world-class industrial capability.
-              </p>
+        {/* WHY SHREE INDUSTRIES */}
+        <section className="py-14 md:py-20 grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-gray-50 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 rounded-3xl mb-4">
+          <div data-aos="fade-right">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center text-red-600">
+                <Factory size={22} />
+              </div>
             </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-5">Why Shree Industries?</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {WHY.map((item) => (
+                <div key={item} className="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm border border-gray-100">
+                  <CheckCircle2 size={18} className="text-red-600 shrink-0" />
+                  <span className="text-gray-700 font-medium text-sm">{item}</span>
+                </div>
+              ))}
+            </div>
+            <p className="text-gray-600 mt-6 text-base sm:text-lg leading-relaxed">
+              Shree Industries stands for trust, precision, and world-class industrial capability.
+            </p>
           </div>
-
-          <div
-            data-aos="fade-left"
-            className="rounded-xl shadow-xl overflow-hidden w-full
-             h-[250px] sm:h-[300px] md:h-[350px] lg:h-[400px] order-2 md:order-2">
-            <img
-              src="/why.JPG"
-              className="w-full rounded-xl h-full object-cover transition-transform duration-700 ease-out hover:scale-110"
-              alt="Why Choose Us"
-            />
+          <div data-aos="fade-left" className="relative rounded-2xl overflow-hidden shadow-2xl">
+            <img src="/why.JPG" alt="Why Choose Us" className="w-full h-72 sm:h-80 md:h-96 object-cover transition-transform duration-700 hover:scale-105" />
           </div>
         </section>
 
         {/* LEADERSHIP */}
-        <section className="py-2 mb-5 md:py-5  overflow-visible">
-          <div className="max-w-9xl mx-auto">
-            <h2
-              className="text-center text-2xl sm:text-3xl font-bold text-[#091b32] mb-5 md:mb-10"
-              data-aos="fade-up"
-            >
-              Our Leadership
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8">
-              {/* Managing Director */}
-              <div
-                data-aos="fade-right"
-                className="border-3 border-[#0c2546] rounded-xl p-6 text-center transition hover:-translate-y-2"
-              >
-                <div className="flex justify-center mb-4">
-                  <div className="bg-[#091b32] p-4 rounded-full">
-                    <FaUserTie className="text-sky-400 text-2xl" />
-                  </div>
+        <section className="py-14 md:py-20">
+          <div className="text-center mb-12" data-aos="fade-up">
+            <div className="section-divider" />
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900">Our Leadership</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            {[
+              { name: "Mr. Mehul P. Devaliya",  role: "Managing Director",  desc: "Provides strategic direction and leadership for growth & excellence." },
+              { name: "Mr. Piyush P. Devaliya", role: "Executive Director", desc: "Oversees operations, quality control & client satisfaction." },
+            ].map((l, i) => (
+              <div key={i} data-aos={i === 0 ? "fade-right" : "fade-left"}
+                className="card-lift bg-white rounded-2xl p-8 border border-gray-100 shadow-sm text-center">
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center mx-auto mb-5 shadow-md">
+                  <FaUserTie className="text-white text-2xl" />
                 </div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#0c2546]">
-                  Mr. Mehul P. Devaliya
-                </h3>
-                <p className="text-sky-500 text-sm sm:text-base mt-1">
-                  Managing Director
-                </p>
-                <p className="text-[#0c2546] font-semibold text-lg mt-4 leading-relaxed">
-                  Provides strategic direction and leadership for growth & excellence.
-                </p>
+                <h3 className="text-xl font-bold text-gray-900">{l.name}</h3>
+                <p className="text-red-600 font-semibold text-sm mt-1 mb-4">{l.role}</p>
+                <p className="text-gray-600 leading-relaxed">{l.desc}</p>
               </div>
-
-              {/* Executive Director */}
-              <div
-                data-aos="fade-left"
-                className="border-3 border-[#0c2546] rounded-xl p-6 text-center transition hover:-translate-y-2"
-              >
-                <div className="flex justify-center mb-4">
-                  <div className="bg-[#091b32] p-4 rounded-full">
-                    <FaUserTie className="text-sky-400 text-2xl" />
-                  </div>
-                </div>
-                <h3 className="text-lg sm:text-xl font-bold text-[#0c2546]">
-                  Mr. Piyush P. Devaliya
-                </h3>
-                <p className="text-sky-500 text-sm sm:text-base mt-1">
-                  Executive Director
-                </p>
-                <p className="text-[#0c2546] font-semibold text-lg mt-4 leading-relaxed">
-                  Oversees operations, quality control & client satisfaction.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 

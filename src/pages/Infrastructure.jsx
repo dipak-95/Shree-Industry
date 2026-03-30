@@ -8,7 +8,7 @@ export default function Infrastructure() {
     }, []);
 
     return (
-        <div id="hero" className="bg-[#f5f3ee] text-[#1a1a1a] overflow-x-hidden">
+        <div id="hero" className="bg-gray-50 text-[#1a1a1a] overflow-x-hidden">
 
             {/* HERO SECTION */}
             <div
@@ -17,7 +17,7 @@ export default function Infrastructure() {
                 data-aos-easing="ease-in-out"
                 data-aos-duration="1000"
                 className="min-h-[40vh] sm:min-h-[50vh] md:min-h-[60vh] bg-cover bg-center flex items-center justify-center relative"
-                style={{ backgroundImage: "url('infra-header.jpg')" }}
+                style={{ backgroundImage: "url('/infra-header.jpg')" }}
             >
                 <div
                     data-aos="zoom-out"
@@ -30,7 +30,7 @@ export default function Infrastructure() {
                     className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl 
                     font-extrabold tracking-wide text-white drop-shadow-lg text-center px-4"
                 >
-                    Our <span className="text-blue-400">Infrastructure</span>
+                    Our <span className="text-red-500">Infrastructure</span>
                 </h1>
             </div>
 
@@ -40,13 +40,13 @@ export default function Infrastructure() {
                 <section className="py-10 md:py-5" data-aos="fade-up">
 
                     <div className="text-center mb-10  md:mb-7">
-                        <h2 className="text-2xl sm:text-3xl md:text-[38px] font-bold text-[#0c2546] inline-block relative">
+                        <h2 className="text-2xl sm:text-3xl md:text-[38px] font-bold text-gray-900 inline-block relative">
                             World-Class Manufacturing Infrastructure
                         </h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-6 max-w-6xl mx-auto">
-                        <div className="space-y-5 border-2 bg-[#0c2546] text-white text-base sm:text-lg md:text-xl leading-relaxed shadow-2xl p-10 rounded-2xl">
+                        <div className="space-y-5 border-2 bg-white text-gray-700 text-base sm:text-lg md:text-xl leading-relaxed shadow-2xl p-10 rounded-2xl">
                             <div className="flex">
                                 <p className="text-3xl">•</p>
                                 <p className="pl-5 pt-1 text-lg md:text-xl">Shree Industries is a precision machining company specializing in CNC turning and milling (VMC) services.</p>
@@ -57,7 +57,7 @@ export default function Infrastructure() {
                             </div>
                         </div>
 
-                        <div className="space-y-5 bg-[#0c2546] text-white text-xl sm:text-lg md:text-xl leading-relaxed border-2 pl-11 shadow-2xl p-10 rounded-2xl">
+                        <div className="space-y-5 bg-white text-gray-700 text-xl sm:text-lg md:text-xl leading-relaxed border-2 pl-11 shadow-2xl p-10 rounded-2xl">
                             <p>
                                 Our facility includes:
                             </p>
@@ -71,7 +71,7 @@ export default function Infrastructure() {
                 </section>
 
                 {/* ======== SECTION 2 — Image Grid-1 ============== */}
-                <section className="py-6 md:py4 px-4 bg-[#f5f3ee]">
+                <section className="py-6 md:py4 px-4 bg-gray-50">
                     <div
                         className="
       max-w-7xl mx-auto
@@ -95,7 +95,7 @@ export default function Infrastructure() {
         "
                             >
                                 <img
-                                    src="DX-200.png"
+                                    src="/DX-200.png"
                                     alt="DX 200 CNC Machine"
                                     className="w-full h-full object-contain"
                                 />
@@ -140,7 +140,7 @@ export default function Infrastructure() {
                                         data-aos-delay={index * 100}
                                         className="bg-white rounded-xl shadow-md p-4 border"
                                     >
-                                        <h4 className="font-semibold text-[#0c2546] mb-3">
+                                        <h4 className="font-semibold text-gray-900 mb-3">
                                             {item.label}
                                         </h4>
 
@@ -172,7 +172,7 @@ export default function Infrastructure() {
                                 <table
                                     className="
             w-full
-            border border-[#1e3358]
+            border border-gray-100
             bg-white md:h-[360px]
             rounded-lg
             overflow-hidden
@@ -180,7 +180,7 @@ export default function Infrastructure() {
             text-sm sm:text-base
           "
                                 >
-                                    <thead className="bg-[#0c2546] text-white">
+                                    <thead className="bg-white text-white">
                                         <tr>
                                             <th className="px-4 py-3 border">Specification</th>
                                             <th className="px-4 py-3 border">Unit</th>
@@ -232,7 +232,7 @@ export default function Infrastructure() {
                 </section>
 
                 {/* ======== SECTION 3 — Image Grid-2 ============== */}
-                <section className="py-6 md:py-4 px-4 bg-[#f5f3ee]">
+                <section className="py-6 md:py-4 px-4 bg-gray-50">
                     <div
                         className="
       max-w-7xl mx-auto
@@ -260,7 +260,7 @@ export default function Infrastructure() {
         "
                             >
                                 <img
-                                    src="Dx-250.png"
+                                    src="/Dx-250.png"
                                     alt="DX 200 CNC Machine"
                                     className="w-full h-full object-contain"
                                 />
@@ -306,7 +306,7 @@ export default function Infrastructure() {
                                         data-aos-delay={index * 100}
                                         className="bg-white rounded-xl shadow-md p-4 border"
                                     >
-                                        <h4 className="font-semibold text-[#0c2546] mb-3">
+                                        <h4 className="font-semibold text-gray-900 mb-3">
                                             {item.label}
                                         </h4>
 
@@ -331,7 +331,7 @@ export default function Infrastructure() {
                                 <table
                                     className="
             w-full
-            border border-[#1e3358]
+            border border-gray-100
             bg-white md:h-[360px]
             rounded-lg
             overflow-hidden
@@ -339,7 +339,7 @@ export default function Infrastructure() {
             text-sm sm:text-base
           "
                                 >
-                                    <thead className="bg-[#0c2546] text-white">
+                                    <thead className="bg-white text-white">
                                         <tr>
                                             <th className="px-4 py-3 border">Specification</th>
                                             <th className="px-4 py-3 border">Unit</th>
@@ -386,7 +386,7 @@ export default function Infrastructure() {
                 </section>
 
                 {/* ======== SECTION 4 — Image Grid-3 ============== */}
-                <section className="py-6 md:py-4 px-4 bg-[#f5f3ee]">
+                <section className="py-6 md:py-4 px-4 bg-gray-50">
                     <div
                         className="
       max-w-7xl mx-auto
@@ -414,7 +414,7 @@ export default function Infrastructure() {
         "
                             >
                                 <img
-                                    src="VMC2.png"
+                                    src="/VMC2.png"
                                     alt="VMC Machine"
                                     className="w-full h-full object-contain"
                                 />
@@ -465,7 +465,7 @@ export default function Infrastructure() {
                                         data-aos-delay={index * 100}
                                         className="bg-white rounded-xl shadow-md p-4 border"
                                     >
-                                        <h4 className="font-semibold text-[#0c2546] mb-3">
+                                        <h4 className="font-semibold text-gray-900 mb-3">
                                             {item.label}
                                         </h4>
 
@@ -493,7 +493,7 @@ export default function Infrastructure() {
                                 <table
                                     className="
             w-full
-            border border-[#1e3358]
+            border border-gray-100
             bg-white md:h-[360px]
             rounded-lg
             overflow-hidden
@@ -501,7 +501,7 @@ export default function Infrastructure() {
             text-sm sm:text-base
           "
                                 >
-                                    <thead className="bg-[#0c2546] text-white">
+                                    <thead className="bg-white text-white">
                                         <tr>
                                             <th className="px-4 py-3 border">Travels</th>
                                             <th className="px-4 py-3 border">S.A.E</th>
@@ -555,7 +555,7 @@ export default function Infrastructure() {
                 <section className="py-5 md:py-4" data-aos="fade-up">
 
                     <div className="text-center mb-8 md:mb-7">
-                        <h2 className="text-2xl sm:text-3xl md:text-[38px] font-bold text-[#0c2546] inline-block">
+                        <h2 className="text-2xl sm:text-3xl md:text-[38px] font-bold text-gray-900 inline-block">
                             Strength Behind Our Excellence
                         </h2>
                     </div>
@@ -567,7 +567,7 @@ export default function Infrastructure() {
 
                             {/* Item 1 */}
                             <div
-                                className="bg-[#0c2546] flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
+                                className="bg-white flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
                                 data-aos="fade-right"
                             >
                                 <div className="bg-white min-w-[55px] min-h-[55px] flex items-center justify-center 
@@ -575,7 +575,7 @@ export default function Infrastructure() {
                                     ✔
                                 </div>
 
-                                <p className="text-white  text-lg md:text-xl leading-relaxed">
+                                <p className="text-gray-700  text-lg md:text-xl leading-relaxed">
                                     Specialized CNC turning centers, vibration-isolated foundations, and
                                     automated lubrication systems ensure maximum machining stability.
                                 </p>
@@ -583,7 +583,7 @@ export default function Infrastructure() {
 
                             {/* Item 2 */}
                             <div
-                                className="bg-[#0c2546] flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
+                                className="bg-white flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
                                 data-aos="fade-right"
                                 data-aos-delay="100"
                             >
@@ -592,7 +592,7 @@ export default function Infrastructure() {
                                     ✔
                                 </div>
 
-                                <p className="text-white text-lg md:text-xl leading-relaxed">
+                                <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
                                     High-precision measuring equipment and controlled inspection zones ensure
                                     every component meets global quality standards.
                                 </p>
@@ -605,7 +605,7 @@ export default function Infrastructure() {
 
                             {/* Item 3 */}
                             <div
-                                className="bg-[#0c2546] flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
+                                className="bg-white flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
                                 data-aos="fade-left"
                             >
                                 <div className="min-w-[55px] min-h-[55px] flex items-center justify-center 
@@ -613,7 +613,7 @@ export default function Infrastructure() {
                                     ✔
                                 </div>
 
-                                <p className="text-white text-lg md:text-xl leading-relaxed">
+                                <p className="text-gray-700 text-lg md:text-xl leading-relaxed">
                                     A stable, optimized production environment enables microscopic accuracy
                                     while maintaining superior operational efficiency.
                                 </p>
@@ -621,7 +621,7 @@ export default function Infrastructure() {
 
                             {/* Item 4 */}
                             <div
-                                className="bg-[#0c2546] flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
+                                className="bg-white flex items-start gap-5 shadow-2xl p-5 rounded-3xl"
                                 data-aos="fade-left"
                                 data-aos-delay="100"
                             >
@@ -630,7 +630,7 @@ export default function Infrastructure() {
                                     ✔
                                 </div>
 
-                                <p className=" text-white text-lg md:text-xl leading-relaxed">
+                                <p className=" text-gray-700 text-lg md:text-xl leading-relaxed">
                                     Continuous upgrades, advanced tooling systems, and a skilled workforce
                                     help us meet global industry demands consistently.
                                 </p>
